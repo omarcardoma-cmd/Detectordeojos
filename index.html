@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detector de Ojos - Alerta de Vigilancia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👁️ Detector de Vigilancia</h1>
+            <p>Mantén los ojos abiertos para evitar la alarma</p>
+        </header>
+
+        <div class="status-container">
+            <div id="status-indicator" class="status-indicator">
+                <div class="eye-icon">👁️</div>
+                <div class="status-text">Iniciando...</div>
+            </div>
+        </div>
+
+        <div class="video-container">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="canvas" style="display: none;"></canvas>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn btn-primary">Iniciar Detección</button>
+            <button id="stopBtn" class="btn btn-secondary" disabled>Detener</button>
+        </div>
+
+        <div class="info">
+            <div class="info-item">
+                <span class="label">Estado:</span>
+                <span id="currentStatus" class="value">Esperando...</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Confianza:</span>
+                <span id="confidence" class="value">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@latest/dist/mobilenet.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
